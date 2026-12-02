@@ -1,4 +1,6 @@
 <p align="center">
+
+[Update history and changelog](CHANGELOG.md)
   <img src="repository-assets/Brand%20Banner.svg" alt="Ballin Electric System Validation Suite" width="100%">
 </p>
 
