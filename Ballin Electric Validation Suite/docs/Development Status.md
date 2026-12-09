@@ -18,6 +18,12 @@ Definitions used below: *fixture-tested* means simulated inputs in automated tes
 | 5 Cross-platform packaging and customer diagnostics | **Partial** | Industrial, Classic and Dark themes; zoom; redacted support bundle; unsigned Windows portable ZIP and Linux tar.gz/.deb development builds via the release workflow; CI tests and GUI/CLI smoke runs on Windows Server 2022 (MSVC). Restricted customer mode (CLI, GUI, `customer-edition` build feature). **Not done:** installer, signing, physical Windows workstation testing, accessibility testing with assistive technology. |
 | 6 Preboot and advanced factory operation | **Not started** | — |
 
+## Windows preview update helper
+
+The PowerShell helper finds the published Windows x64 prerelease and can download its portable ZIP after comparing the published SHA-256. It keeps installed copies and application data in place. This adds no automatic download or executable launch to the app.
+
+On Windows, the helper downloaded and verified the official v0.1.0-alpha ZIP without running it. A test with a mismatched checksum rejected the download and left no partial archive behind. This is a download verification only, with no new physical hardware validation.
+
 ## Commands executed and actual results (2026-11-25, dev VM)
 
 Environment: Ubuntu 24.04.5 LTS, kernel 6.18.44, Intel Xeon (virtualized, 4 vCPU), 16 GiB RAM, virtio disks, no GPU, no hwmon, DMI, EFI or TPM, Rust 1.97.0, CMake 3.28.
