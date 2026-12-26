@@ -194,6 +194,22 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// Read-only hardware inventory and repeatable acceptance report (runs no stress workloads)
+    AcceptanceReport {
+        /// Optional stored run ID; if omitted, collects read-only native inventory (or --fixture-demo)
+        #[arg(long)]
+        run_id: Option<i64>,
+        /// Emit deterministic synthetic fixture data (always forces HOLD disposition)
+        #[arg(long)]
+        fixture_demo: bool,
+        #[arg(long, value_enum, default_value = "text")]
+        format: Format,
+        #[arg(long, value_enum, default_value = "internal")]
+        audience: AudienceArg,
+        /// Optional output file path
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -395,6 +411,13 @@ fn customer_allows(cmd: &Cmd) -> Result<(), String> {
             cmd: ProfileCmd::List,
         } => Ok(()),
         Cmd::Report { .. } => Ok(()),
+        Cmd::AcceptanceReport { fixture_demo, .. } => {
+            if *fixture_demo {
+                Err("customer mode does not allow fixture demo reports".into())
+            } else {
+                Ok(())
+            }
+        }
         Cmd::Run(a) => {
             if a.profile != "quick" {
                 return Err(
@@ -578,6 +601,38 @@ fn dispatch(cli: Cli) -> Result<i32> {
                     }
                     return Ok(exit::PASS);
                 }
+            };
+            match out {
+                Some(p) => write_atomic(&p, text.as_bytes())?,
+                None => print!("{text}"),
+            }
+            Ok(exit::PASS)
+        }
+        Cmd::AcceptanceReport {
+            run_id,
+            fixture_demo,
+            format,
+            audience,
+            out,
+        } => {
+            let aud = if customer || audience == AudienceArg::Customer {
+                Audience::Customer
+            } else {
+                Audience::Internal
+            };
+            let report = if fixture_demo {
+                be_reporting::acceptance::AcceptanceInventoryReport::fixture_demo()
+            } else if let Some(id) = run_id {
+                let s = store(&db)?;
+                let d = ReportData::from_store(&s, id).map_err(invalid)?;
+                be_reporting::acceptance::AcceptanceInventoryReport::from_report_data(&d)
+            } else {
+                let inv = be_platform::native().inventory();
+                be_reporting::acceptance::AcceptanceInventoryReport::from_inventory(&inv, false)
+            };
+            let text = match format {
+                Format::Json => report.to_json(aud),
+                Format::Text => report.to_markdown(aud),
             };
             match out {
                 Some(p) => write_atomic(&p, text.as_bytes())?,
