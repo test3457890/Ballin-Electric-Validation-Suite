@@ -24,6 +24,10 @@ The PowerShell helper finds the published Windows x64 prerelease and can downloa
 
 On Windows, the helper downloaded and verified the official v0.1.0-alpha ZIP without running it. A test with a mismatched checksum rejected the download and left no partial archive behind. This is a download verification only, with no new physical hardware validation.
 
+## Read-only inventory acceptance report (branch `feature-readonly-inventory-acceptance-report`)
+
+Added `be_reporting::acceptance` and `bevalidate acceptance-report` (`--fixture-demo`, `--run-id`, `--format`, `--audience`, `--out`) to generate traceable read-only hardware inventory snapshots with provenance, units, `UNKNOWN`/`UNAVAILABLE` states, and customer redaction. Fixture data forces `HoldFixtureOnly`; incomplete/unknown live inventories force `HoldIncompleteOrUnknown`; no stress workloads are executed. **Fixture-tested and dev-VM only; not physically verified on BE-01.** See [Inventory Acceptance Report](Inventory%20Acceptance%20Report.md).
+
 ## Commands executed and actual results (2026-11-25, dev VM)
 
 Environment: Ubuntu 24.04.5 LTS, kernel 6.18.44, Intel Xeon (virtualized, 4 vCPU), 16 GiB RAM, virtio disks, no GPU, no hwmon, DMI, EFI or TPM, Rust 1.97.0, CMake 3.28.

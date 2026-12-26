@@ -1,6 +1,7 @@
 //! Report generation. A generated report is never evidence that tests
 //! passed: every report states completeness, provenance and disposition.
 
+pub mod acceptance;
 pub mod pdf;
 
 use be_core::codes;
