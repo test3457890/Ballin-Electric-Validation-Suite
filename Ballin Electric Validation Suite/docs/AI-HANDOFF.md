@@ -25,11 +25,11 @@
 
 - Branch: `feature-readonly-inventory-acceptance-report`
 - Baseline `main` SHA: `51dbb784b109d02e336ad989d4c4613b4d845fca`
-- Feature commit SHA: recorded in the follow-up commit containing the Draft PR URL.
+- Feature commit SHA: `06f1c6980985ddfa406052736135618d126922b1`
 
 ## Pull request link
 
-- Pending creation immediately after push.
+- https://github.com/test3457890/Ballin-Electric-Validation-Suite/pull/12 (Draft PR #12)
 
 ## Tests performed and actual results
 
