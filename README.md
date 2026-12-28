@@ -2,6 +2,8 @@
   <img src="repository-assets/Brand%20Banner.svg" alt="Ballin Electric System Validation Suite" width="100%">
 </p>
 
+[Update history and changelog](CHANGELOG.md)
+
 # Ballin Electric System Validation Suite
 
 Professional hardware diagnostics, stability testing, factory burn-in and manufacturing quality assurance.
