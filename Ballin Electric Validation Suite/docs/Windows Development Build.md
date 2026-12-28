@@ -25,6 +25,17 @@ Get-FileHash .\BE-Validation-v0.1.0-alpha-windows-x64-portable.zip -Algorithm SH
 
 Compare the hash with the `.sha256` file or `SHA256SUMS.txt`. A matching hash only shows the file is intact. Without a code signature it does not prove who built it.
 
+## Check for a Windows preview update
+
+From a source checkout, use the helper to check the official GitHub Releases page. Add `-Download` to save the portable ZIP after verifying its matching SHA-256 checksum. Use `-Tag` to select a specific prerelease and `-Destination` to choose an existing directory.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\packaging\windows\get-windows-preview.ps1
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\packaging\windows\get-windows-preview.ps1 -Download
+```
+
+Extract a verified ZIP into a separate folder if you choose to try it. Installed copies, databases and reports stay in place. These previews are unsigned development builds. Matching SHA-256 verifies the archive against the published checksum.
+
 ## Requirements
 
 - Windows 10 or 11, or Windows Server 2019 or later, x64.
